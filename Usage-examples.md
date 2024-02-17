@@ -104,3 +104,74 @@ final SpaceIsResponse<VoucherList> voucherGenerateResponse = spaceIsSdkClient.ge
 // Vouchers list
 final VoucherList voucherList = voucherGenerateResponse.getData();
 ```
+
+# Server commands
+
+**Getting server commands**
+```java
+// Response class with server commands.
+final SpaceIsResponse<ServerCommand[]> serverCommandsResponse = spaceIsSdkClient.getServerCommands(SERVER_UUID, SERVER_TOKEN);
+
+// Server commands
+final ServerCommand[] serverCommands = serverCommandsResponse.getData();
+```
+
+**Restoring server command.**
+```java
+// Restoring server command.
+spaceIsSdkClient.restoreServerCommand(SERVER_UUID, SERVER_TOKEN, COMMAND_UUID);
+```
+# Servers
+
+**Getting all servers**
+```java
+// Response class with servers.
+final SpaceIsResponse<Server[]> serversResponse = spaceIsSdkClient.getServers();
+        
+// Servers
+final Server[] servers = serversResponse.getData();
+```
+**Getting single server details**
+```java
+// Response class with single server details.
+final SpaceIsResponse<ServerDetails> serverDetailsResponse = spaceIsSdkClient.getServerDetails(SERVER_UUID);
+
+// Server details.
+final ServerDetails serverDetails = serverDetailsResponse.getData();
+```
+
+**Getting server goals**
+```java
+// Response class with server goals.
+final SpaceIsResponse<ServerGoal[]> serverGoalsResponse = spaceIsSdkClient.getServerGoals(ID_OR_SLUG);
+
+// Server goals
+final ServerGoal[] serverGoals = serverGoalsResponse.getData();
+```
+
+**Getting latest buyers**
+```java
+// Response class with the latest buyers.
+final SpaceIsResponse<ServerLatestBuyer[]> serverLatestBuyersResponse = spaceIsSdkClient.getServerLatestBuyers(ID_OR_SLUG, LIMIT);
+
+// Latest buyers.
+final ServerLatestBuyer[] serverLatestBuyers = serverLatestBuyersResponse.getData();
+```
+
+**Getting richest buyers**
+```java
+// Response class with the richest buyers.
+final SpaceIsResponse<ServerRichestBuyer[]> serverRichestBuyersResponse = spaceIsSdkClient.getServerRichestBuyers(ID_OR_SLUG, LIMIT);
+
+// Richest buyers.
+final ServerRichestBuyer[] serverRichestBuyers = serverRichestBuyersResponse.getData();
+```
+
+**Getting product details**
+```java
+// Response class with product details.
+final SpaceIsResponse<ServerProductDetails> serverProductDetailsResponse = spaceIsSdkClient.getServerProductDetails(ID_OR_SLUG, PRODUCT_CATEGORY_ID, PRODUCT_ID);
+
+// Product details.
+final ServerProductDetails serverProductDetails = serverProductDetailsResponse.getData();
+```
